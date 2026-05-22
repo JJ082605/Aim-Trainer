@@ -1,2 +1,2 @@
 # sAimlabs
-Basicly a shit aimlabs enjoy :>
+A very simple implimentation of aimlabs
