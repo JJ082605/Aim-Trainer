@@ -1,6 +1,6 @@
 <div align="center">
 
-# sAimlabs
+# Aim Trainer
 
 **A small aim trainer sketch written in Processing.**
 
@@ -11,7 +11,7 @@
 
 ---
 
-sAimlabs is an early aim-training game I made in [Processing](https://processing.org/), loosely based on Aim Lab. A target appears somewhere on the screen, you move onto it, and it jumps to a new spot. A countdown runs at the top of the screen, and when it hits zero a scoreboard overlay with a replay button appears.
+Aim Trainer (originally *sAimlabs*) is an early aim-training game I made in [Processing](https://processing.org/), loosely based on Aim Lab. A target appears somewhere on the screen, you move onto it, and it jumps to a new spot. A countdown runs at the top of the screen, and when it hits zero a scoreboard overlay with a replay button appears.
 
 > **Status:** work in progress. The sketch does not compile yet (see [Known issues](#-known-issues)), and some pieces, like scoring and the sound effect, are set up but not wired in.
 
@@ -43,9 +43,9 @@ sAimlabs is an early aim-training game I made in [Processing](https://processing
 2. Install the **Sound** library: `Sketch → Import Library → Manage Libraries…`, search for "Sound" and install it.
 3. Clone the repo:
    ```bash
-   git clone https://github.com/JJ082605/sAimlabs.git
+   git clone https://github.com/JJ082605/Aim-Trainer.git
    ```
-4. Open `sAimlabs/aimlabs_beta.pde` in Processing and press **Run** (`Ctrl+R` / `Cmd+R`).
+4. Open `Aim-Trainer/aimlabs_beta.pde` in Processing and press **Run** (`Ctrl+R` / `Cmd+R`).
 
 ## 🐛 Known issues
 
@@ -60,7 +60,7 @@ These are in the current code and stop the sketch from running as intended:
 ## 📁 Project layout
 
 ```
-sAimlabs/
+Aim-Trainer/
 ├── aimlabs_beta.pde   # Main sketch: setup, draw loop, timer and score
 ├── ball.pde           # ball class: random placement, drawing, hit check
 ├── Scoreboard.pde     # End-screen overlay with score and replay button
