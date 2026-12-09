@@ -41,11 +41,11 @@ Aim Trainer (originally *sAimlabs*) is an early aim-training game I made in [Pro
 
 1. Install [Processing 4](https://processing.org/download).
 2. Install the **Sound** library: `Sketch → Import Library → Manage Libraries…`, search for "Sound" and install it.
-3. Clone the repo:
+3. Clone the repo into a folder named `aimlabs_beta` (Processing needs the sketch folder to match the main `.pde` file name):
    ```bash
-   git clone https://github.com/JJ082605/Aim-Trainer.git
+   git clone https://github.com/JJ082605/Aim-Trainer.git aimlabs_beta
    ```
-4. Open `Aim-Trainer/aimlabs_beta.pde` in Processing and press **Run** (`Ctrl+R` / `Cmd+R`).
+4. Open `aimlabs_beta/aimlabs_beta.pde` in Processing and press **Run** (`Ctrl+R` / `Cmd+R`).
 
 ## 🐛 Known issues
 
@@ -60,7 +60,7 @@ These are in the current code and stop the sketch from running as intended:
 ## 📁 Project layout
 
 ```
-Aim-Trainer/
+aimlabs_beta/
 ├── aimlabs_beta.pde   # Main sketch: setup, draw loop, timer and score
 ├── ball.pde           # ball class: random placement, drawing, hit check
 ├── Scoreboard.pde     # End-screen overlay with score and replay button
