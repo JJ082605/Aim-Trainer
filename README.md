@@ -1,30 +1,68 @@
+<div align="center">
+
 # sAimlabs
 
-A simple aim trainer built in [Processing](https://processing.org/). Click the targets as fast as you can before time runs out.
+**A small aim trainer sketch written in Processing.**
 
-## How It Works
+![Processing](https://img.shields.io/badge/Processing_4-006699?style=for-the-badge&logo=processingfoundation&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 
-- A target spawns at a random position on a 500x500 canvas
-- Click a target to score a point and spawn the next one (targets always move at least 100px away)
-- You have **~16 seconds** (1000 frames at 60fps) to score as many hits as possible
-- After the timer ends, a scoreboard overlay shows your score with a replay button
-- A sound plays on... well, it's wired up to `sound.wav`
+</div>
 
-## Files
+---
 
-| File | Description |
-|---|---|
-| `aimlabs_beta.pde` | Main sketch — setup, draw loop, timer, score |
-| `ball.pde` | Target class — random placement, hit detection |
-| `Scoreboard.pde` | End-screen overlay with score display and replay button |
-| `sound.wav` | Click sound effect |
+sAimlabs is an early aim-training game I made in [Processing](https://processing.org/), loosely based on Aim Lab. A target appears somewhere on the screen, you move onto it, and it jumps to a new spot. A countdown runs at the top of the screen, and when it hits zero a scoreboard overlay with a replay button appears.
 
-## Requirements
+> **Status:** work in progress. The sketch does not compile yet (see [Known issues](#-known-issues)), and some pieces, like scoring and the sound effect, are set up but not wired in.
 
-- [Processing 4](https://processing.org/download) with the **Sound** library installed
-  - In Processing: `Sketch → Import Library → Manage Libraries → search "Sound"`
+## ✨ Features
 
-## Running
+- 🎯 **Moving target:** a circle spawns at a random spot inside a 500×500 canvas and always jumps at least 100 px away from where it was
+- ⏱️ **Countdown:** a 1000-frame timer at 60 fps (about 16 seconds) shown on screen
+- 🧮 **Score display:** current score drawn at the top of the screen
+- 🏁 **Scoreboard:** a semi-transparent end-screen panel with the score and a replay button that lights up on hover
+- 🔊 **Sound:** `sound.wav` is loaded with the Processing Sound library
 
-1. Open the `sAimlabs` folder in Processing
-2. Hit the **Run** button (or `Ctrl+R` / `Cmd+R`)
+## ⚙️ How it works
+
+```
+ setup()  ── 500×500 canvas, 60 fps, load sound.wav, create ball + Scoreboard
+    │
+ draw()   ── every frame
+    ├── timer > 0 ──▶ ball.show()      draw the target
+    │                 ball.checkhit()  cursor on target? ──▶ ball.reset() to a new spot
+    │                 draw score + timer, timer -= 1
+    │
+    └── timer <= 0 ─▶ Scoreboard.show(score)
+                      replay button clicked? ──▶ score = 0, timer = 1000
+```
+
+## 🚀 Getting started
+
+1. Install [Processing 4](https://processing.org/download).
+2. Install the **Sound** library: `Sketch → Import Library → Manage Libraries…`, search for "Sound" and install it.
+3. Clone the repo:
+   ```bash
+   git clone https://github.com/JJ082605/sAimlabs.git
+   ```
+4. Open `sAimlabs/aimlabs_beta.pde` in Processing and press **Run** (`Ctrl+R` / `Cmd+R`).
+
+## 🐛 Known issues
+
+These are in the current code and stop the sketch from running as intended:
+
+- `aimlabs_beta.pde` is missing a semicolon after `b = new ball(16)`.
+- `setup()` assigns `x`, `y` and `s`, and `ball.checkhit()` uses `s`, but these are never declared as globals.
+- `sb.clickBtn` is used like a field, but it is a method (`clickBtn()`).
+- The score is never increased when the target is hit, and the loaded sound is never played.
+- A "hit" only checks whether the cursor is over the target, not whether the mouse was clicked.
+
+## 📁 Project layout
+
+```
+sAimlabs/
+├── aimlabs_beta.pde   # Main sketch: setup, draw loop, timer and score
+├── ball.pde           # ball class: random placement, drawing, hit check
+├── Scoreboard.pde     # End-screen overlay with score and replay button
+└── sound.wav          # Sound effect loaded at startup
+```
